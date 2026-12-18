@@ -1,0 +1,19 @@
+{
+  "name": "coterielearn-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/core",
+    "packages/*"
+  ],
+  "scripts": {
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f",
+    "dev:core": "npm --workspace=apps/core run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "db:generate": "npm --workspace=apps/core run db:generate",
+    "db:migrate": "npm --workspace=apps/core run db:migrate",
+    "db:studio": "npm --workspace=apps/core run db:studio"
+  }
+}
