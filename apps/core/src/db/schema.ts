@@ -12,7 +12,7 @@ export const roomRoleEnum = pgEnum('room_role', ['LEADER', 'MEMBER']);
 export const docStatusEnum = pgEnum('doc_status', ['PENDING', 'PROCESSING', 'READY', 'FAILED']);
 export const quizStatusEnum = pgEnum('quiz_status', ['PENDING', 'GENERATING', 'READY', 'FAILED']);
 export const senderTypeEnum = pgEnum('sender_type', ['USER', 'AI']);
-export const apiProviderEnum = pgEnum('api_provider', ['gemini', 'groq']);
+export const apiProviderEnum = pgEnum('api_provider', ['gemini', 'groq', 'openai', 'anthropic', 'openrouter', 'deepseek', 'ollama']);
 
 export const users = pgTable('users', {
     id: uuid('id').defaultRandom().primaryKey(),
