@@ -1,0 +1,10 @@
+{
+  "venvPath": "apps/ai-worker",
+  "venv": ".venv",
+  "include": ["apps/ai-worker"],
+  "executionEnvironments": [
+    {
+      "root": "apps/ai-worker"
+    }
+  ]
+}

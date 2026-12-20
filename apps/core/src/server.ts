@@ -21,5 +21,5 @@ io.on('connection', (socket) => {
 });
 
 httpServer.listen(env.CORE_PORT, () => {
-    console.log(`Server is running on port ${env.CORE_PORT}`);
+    console.log(`Server is running on localhost:${env.CORE_PORT}`);
 })

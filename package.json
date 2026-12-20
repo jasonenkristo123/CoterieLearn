@@ -12,8 +12,13 @@
     "infra:logs": "docker compose logs -f",
     "dev:core": "npm --workspace=apps/core run dev",
     "dev:web": "npm --workspace=apps/web run dev",
+    "dev:ai": "uv run --directory apps/ai-worker uvicorn app.main:app --reload --port 8000",
+    "dev": "concurrently -n WEB,CORE,AI -c cyan,green,yellow \"npm run dev:web\" \"npm run dev:core\" \"npm run dev:ai\"",
     "db:generate": "npm --workspace=apps/core run db:generate",
-    "db:migrate": "npm --workspace=apps/core run db:migrate",
+    "db:migrate": "npm --workspace=apps/core run db:migrate", 
     "db:studio": "npm --workspace=apps/core run db:studio"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
