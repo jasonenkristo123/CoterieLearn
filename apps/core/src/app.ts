@@ -6,6 +6,7 @@ import cookieParser from 'cookie-parser'
 import { rateLimit } from 'express-rate-limit'
 import { pool } from './db/index.js'
 import { redis } from './config/redis.js'
+import { requestLogger } from './middlewares/requestLogger.js'
 
 export const app = express()
 
@@ -20,7 +21,7 @@ app.use(express.json({
 }));
 
 app.use(cookieParser());
-
+app.use(requestLogger);
 app.use(rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 300,
