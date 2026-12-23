@@ -1,4 +1,4 @@
-import express, { NextFunction, Request, Response } from 'express' 
+import express, { NextFunction, Request, Response } from 'express'
 import helmet from 'helmet'
 import cors from "cors"
 import { env } from './config/env.js'
@@ -6,9 +6,17 @@ import cookieParser from 'cookie-parser'
 import { rateLimit } from 'express-rate-limit'
 import { pool } from './db/index.js'
 import { redis } from './config/redis.js'
-import { httpLogger } from './middlewares/logger.js'
+import { httpLogger } from './config/logger.js'
+import { csrfProtection, issueCsrfToken } from './middlewares/csrf.js'
+import { errorHandler } from './middlewares/errorHandler.js'
+import z from 'zod'
+import { validate } from './middlewares/validate.js'
 
 export const app = express()
+
+if (env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+}
 
 app.use(helmet());
 app.use(cors({
@@ -51,9 +59,21 @@ app.get("/health", async (_req: Request, res: Response) => {
     }
 })
 
-app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
-    console.error("[Unhandled Error]", err);
-    res.status(500).json({
-        message: "Internal server error"
+app.get('/api/csrf-token', issueCsrfToken);
+
+app.use(csrfProtection);
+
+const testSchema = z.object({
+    name: z.string().min(2),
+}).strict()
+
+app.post('/api/_test-security', validate({ body: testSchema}), (req: Request, res: Response) => {
+    res.status(200).json({
+        ok: true,
+        received: req.body,
+        cookies: req.cookies
     })
-})
+} )
+
+app.use(errorHandler);
+
