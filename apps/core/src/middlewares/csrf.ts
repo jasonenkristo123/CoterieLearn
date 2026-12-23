@@ -39,7 +39,7 @@ export function issueCsrfToken(_req: Request, res: Response) {
 
 export function csrfProtection(req: Request, res: Response, next: NextFunction) {
     if (SAFE_METHODS.has(req.method) || req.path.startsWith('/api/webhooks/')) {
-        next();
+        return next();
     }
 
     const origin = req.headers.origin;
@@ -63,7 +63,7 @@ export function csrfProtection(req: Request, res: Response, next: NextFunction) 
 
     const expectedSig = signToken(headerToken);
 
-    if (!safeEqual(cookieSig, headerToken)) {
+    if (!safeEqual(cookieToken, headerToken) || !safeEqual(cookieSig, expectedSig)) {
         return next(new AppError(403, 'Invalid CSRF Token', 'CSRF_INVALID'));
     }
 

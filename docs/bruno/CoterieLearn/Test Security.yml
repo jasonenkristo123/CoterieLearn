@@ -1,0 +1,26 @@
+info:
+  name: Test Security
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/api/_test-security"
+  headers:
+    - name: x-csrf-token
+      value: "{{csrfToken}}"
+      disabled: true
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Jason",
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
